@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Listing</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Product Listing</h1>
+        <button id="list">Load Products</button>
+    </div>
+</body>
+<script>
+    document.getElementById('list').addEventListener('click', function(){
+        fetch('https://dummyjson.com/products?utm_source=chatgpt.com')
+        .then(response => response.json())
+        .then(data => {
+            const products = data.products;
+            let output = '<ul>';
+                products.forEach(product =>{
+                    output += `<li>${product.title} - ${product.price}</li>`;
+                    
+                })
+            output += '</ul>';
+            document.querySelector('.container').innerHTML = output;
+        })
+    })
+</script>
+</html>
